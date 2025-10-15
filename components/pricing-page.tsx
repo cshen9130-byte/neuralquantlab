@@ -8,7 +8,7 @@ import { CheckCircle, Zap, Crown, Star, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { SUBSCRIPTION_PLANS, PlanDetails, useSubscription } from "@/components/subscription-provider"
-import { PayPalPayment } from "@/components/paypal-payment"
+import { StripePayment } from "@/components/stripe-payment"
 
 export function PricingPage() {
   const router = useRouter()
@@ -199,9 +199,9 @@ export function PricingPage() {
         </div>
       </div>
 
-      {/* PayPal Payment Modal */}
+      {/* Stripe Payment Modal */}
       {selectedPlan && (
-        <PayPalPayment
+        <StripePayment
           plan={selectedPlan}
           isOpen={showPayment}
           onClose={() => {

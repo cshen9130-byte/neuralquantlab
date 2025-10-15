@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuantAI Lab - Stripe Demo Setup</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .container {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+        .demo-info {
+            background: #1e40af;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border: 1px solid #3b82f6;
+        }
+        .warning {
+            background: #7c2d12;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border: 1px solid #ea580c;
+        }
+        .success {
+            background: #065f46;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border: 1px solid #059669;
+        }
+        .code {
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #475569;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .test-card {
+            background: #374151;
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💳 QuantAI Lab Stripe Setup</h1>
+        
+        <div class="demo-info">
+            <h3>🎯 Migration Complete: PayPal → Stripe</h3>
+            <p><strong>✅ Better user experience:</strong> No popups or redirects</p>
+            <p><strong>✅ Higher conversion rates:</strong> Seamless inline checkout</p>
+            <p><strong>✅ Better fraud protection:</strong> Machine learning based</p>
+            <p><strong>✅ More payment methods:</strong> Cards, Apple Pay, Google Pay</p>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ Setup Required</h4>
+            <p>You need to add your Stripe API keys to complete the integration.</p>
+        </div>
+
+        <h2>🔑 Step 1: Get Stripe API Keys</h2>
+        
+        <div class="code">
+            <strong>1. Go to Stripe Dashboard:</strong><br>
+            <a href="https://dashboard.stripe.com/" target="_blank">https://dashboard.stripe.com/</a><br><br>
+            
+            <strong>2. Navigate to:</strong> Developers → API Keys<br><br>
+            
+            <strong>3. Copy these keys:</strong><br>
+            • <strong>Publishable key:</strong> pk_test_... (safe for frontend)<br>
+            • <strong>Secret key:</strong> sk_test_... (keep secure!)
+        </div>
+
+        <h2>🛠️ Step 2: Update Environment Variables</h2>
+        
+        <div class="code">
+            <strong>Add to your .env.local file:</strong><br><br>
+            
+            # Stripe Test Keys (for development)<br>
+            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_key_here<br>
+            STRIPE_SECRET_KEY=sk_test_your_key_here<br><br>
+            
+            # For production, use Live keys:<br>
+            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_your_key_here<br>
+            STRIPE_SECRET_KEY=sk_live_your_key_here
+        </div>
+
+        <h2>💳 Step 3: Test Credit Cards</h2>
+        
+        <p>Use these test cards in development mode:</p>
+        
+        <div class="card-grid">
+            <div class="test-card">
+                <strong>✅ Successful Payment</strong><br>
+                <code>4242 4242 4242 4242</code><br>
+                <small>Visa - Always succeeds</small>
+            </div>
+            
+            <div class="test-card">
+                <strong>❌ Declined Payment</strong><br>
+                <code>4000 0000 0000 0002</code><br>
+                <small>Generic decline</small>
+            </div>
+            
+            <div class="test-card">
+                <strong>💳 Mastercard Success</strong><br>
+                <code>5555 5555 5555 4444</code><br>
+                <small>Always succeeds</small>
+            </div>
+            
+            <div class="test-card">
+                <strong>💰 Insufficient Funds</strong><br>
+                <code>4000 0000 0000 9995</code><br>
+                <small>Insufficient funds</small>
+            </div>
+        </div>
+
+        <div class="code">
+            <strong>For all test cards:</strong><br>
+            • <strong>Expiry:</strong> Any future date (12/34)<br>
+            • <strong>CVC:</strong> Any 3 digits (123)<br>
+            • <strong>ZIP:</strong> Any valid ZIP (12345)
+        </div>
+
+        <h2>🧪 Step 4: Test the Integration</h2>
+        
+        <div class="success">
+            <h4>✨ Testing Checklist:</h4>
+            <ol>
+                <li>Add your Stripe keys to .env.local</li>
+                <li>Restart your development server</li>
+                <li>Go to <a href="https://neuralquantlab.com/pricing" target="_blank">neuralquantlab.com/pricing</a></li>
+                <li>Click "Choose Plan" on any paid plan</li>
+                <li>Use test card: 4242 4242 4242 4242</li>
+                <li>Complete payment and verify subscription activation</li>
+            </ol>
+        </div>
+
+        <h2>🔐 Security Features</h2>
+        
+        <div class="code">
+            <strong>Stripe automatically handles:</strong><br>
+            ✅ PCI DSS compliance<br>
+            ✅ Card data encryption<br>
+            ✅ Fraud detection<br>
+            ✅ 3D Secure authentication<br>
+            ✅ Regulatory compliance<br>
+            ✅ Chargeback protection
+        </div>
+
+        <h2>💼 Production Deployment</h2>
+        
+        <div class="warning">
+            <h4>Before Going Live:</h4>
+            <ol>
+                <li><strong>Account Verification:</strong> Complete Stripe account verification</li>
+                <li><strong>Live Keys:</strong> Replace test keys with live keys</li>
+                <li><strong>Business Info:</strong> Add business details to Stripe account</li>
+                <li><strong>Bank Account:</strong> Add bank account for payouts</li>
+                <li><strong>Tax Info:</strong> Configure tax settings if needed</li>
+            </ol>
+        </div>
+
+        <h2>📊 Stripe vs PayPal Comparison</h2>
+        
+        <div class="card-grid">
+            <div class="test-card">
+                <strong>🚀 Stripe Advantages</strong><br>
+                • Better user experience<br>
+                • No popups/redirects<br>
+                • Advanced fraud protection<br>
+                • More customizable<br>
+                • Better developer tools
+            </div>
+            
+            <div class="test-card">
+                <strong>💰 Same Pricing</strong><br>
+                • 2.9% + $0.30 per transaction<br>
+                • No monthly fees<br>
+                • No setup costs<br>
+                • Instant payouts available<br>
+                • Transparent pricing
+            </div>
+        </div>
+
+        <h2>🎯 Next Steps</h2>
+        
+        <div class="success">
+            <ol>
+                <li><strong>Get Stripe Account:</strong> <a href="https://dashboard.stripe.com/register" target="_blank">Sign up here</a></li>
+                <li><strong>Copy API Keys:</strong> From Developers → API Keys</li>
+                <li><strong>Update .env.local:</strong> Add your keys</li>
+                <li><strong>Test Integration:</strong> Use test cards above</li>
+                <li><strong>Go Live:</strong> Switch to live keys when ready</li>
+            </ol>
+        </div>
+
+        <div class="demo-info">
+            <p><strong>💡 Pro Tip:</strong> Keep your PayPal integration as backup initially. You can remove it once Stripe is fully tested and working.</p>
+        </div>
+
+        <footer style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #475569;">
+            <p><small>🔒 All transactions are secure and PCI compliant with Stripe</small></p>
+        </footer>
+    </div>
+</body>
+</html>

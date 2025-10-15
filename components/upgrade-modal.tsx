@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { CheckCircle, Zap, Crown, X } from "lucide-react"
 import Link from "next/link"
 import { SUBSCRIPTION_PLANS, useSubscription, PlanDetails } from "@/components/subscription-provider"
-import { PayPalPayment } from "@/components/paypal-payment"
+import { StripePayment } from "@/components/stripe-payment"
 import { useState } from "react"
 
 export function UpgradeModal() {
@@ -153,9 +153,9 @@ export function UpgradeModal() {
           </p>
         </div>
 
-        {/* PayPal Payment Modal */}
+        {/* Stripe Payment Modal */}
         {selectedPlan && (
-          <PayPalPayment
+          <StripePayment
             plan={selectedPlan}
             isOpen={showPayment}
             onClose={() => {
