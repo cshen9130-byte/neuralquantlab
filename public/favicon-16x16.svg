@@ -1,0 +1,25 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="8" cy="8" r="8" fill="url(#gradient)"/>
+  
+  <!-- Simplified AI Chart symbol -->
+  <g transform="translate(4, 4)">
+    <!-- Chart bars -->
+    <rect x="1" y="6" width="1" height="2" fill="white" opacity="0.9"/>
+    <rect x="2.5" y="5" width="1" height="3" fill="white" opacity="0.9"/>
+    <rect x="4" y="4" width="1" height="4" fill="white" opacity="0.9"/>
+    <rect x="5.5" y="3" width="1" height="5" fill="white" opacity="0.9"/>
+    
+    <!-- AI circuit -->
+    <path d="M0.5 2 L2 3.5 L3.5 2 L5 3.5 L6.5 2" stroke="white" stroke-width="0.8" fill="none" opacity="0.8"/>
+    <circle cx="2" cy="3.5" r="0.5" fill="white" opacity="0.8"/>
+    <circle cx="5" cy="3.5" r="0.5" fill="white" opacity="0.8"/>
+  </g>
+  
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

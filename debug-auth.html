@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firebase Auth Debug</title>
+    <script type="module">
+        // Firebase SDK
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js';
+        import { getAuth, GoogleAuthProvider, signInWithPopup } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js';
+
+        // Your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAxFSCLkLKamHvUUiZUtA47jUhAim8Qxak",
+            authDomain: "QuantLab.firebaseapp.com", // Note: this might need to be "quantlab-7a24d.firebaseapp.com"
+            projectId: "quantlab-7a24d",
+            storageBucket: "QuantLab.appspot.com",
+            messagingSenderId: "333617888153",
+            appId: "1:333617888153:web:e59432e4ce6a8e027eb108"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.testGoogleLogin = async function() {
+            const provider = new GoogleAuthProvider();
+            try {
+                console.log('Attempting Google sign in...');
+                const result = await signInWithPopup(auth, provider);
+                console.log('Success!', result.user);
+                document.getElementById('result').innerHTML = `✅ Success! Logged in as: ${result.user.email}`;
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').innerHTML = `❌ Error: ${error.message}`;
+            }
+        };
+    </script>
+</head>
+<body>
+    <h1>Firebase Auth Debug</h1>
+    <button onclick="testGoogleLogin()">Test Google Login</button>
+    <div id="result"></div>
+    
+    <h2>Current Config:</h2>
+    <pre>
+Domain: QuantLab.firebaseapp.com
+Project: quantlab-7a24d
+Sender: 333617888153
+    </pre>
+    
+    <h2>Expected Redirect URI:</h2>
+    <pre>https://quantlab-7a24d.firebaseapp.com/__/auth/handler</pre>
+</body>
+</html>
