@@ -1,25 +1,30 @@
 "use client"
 
-import { useSession, signIn, signOut } from "next-auth/react"
+import { useFirebaseAuth } from "@/components/firebase-auth-provider"
 import { Button } from "@/components/ui/button"
 
 export default function AuthTest() {
-  const { data: session, status } = useSession()
+  const { user, isLoading, signOut } = useFirebaseAuth()
 
-  if (status === "loading") return <p>Loading...</p>
+  if (isLoading) return <p>Loading...</p>
 
-  if (session) {
+  if (user) {
     return (
       <div className="p-8 bg-gray-900 text-white min-h-screen">
         <h1 className="text-2xl mb-4">Authentication Test - SUCCESS!</h1>
-        <p className="mb-2">Signed in as: {session.user?.email}</p>
-        <p className="mb-4">Name: {session.user?.name}</p>
+        <p className="mb-2">Signed in as: {user.email}</p>
+        <p className="mb-4">Name: {user.displayName || 'Not provided'}</p>
         <Button onClick={() => signOut()}>Sign out</Button>
         
         <div className="mt-8">
-          <h2 className="text-xl mb-2">Session Data:</h2>
+          <h2 className="text-xl mb-2">User Data:</h2>
           <pre className="bg-gray-800 p-4 rounded overflow-auto">
-            {JSON.stringify(session, null, 2)}
+            {JSON.stringify({
+              uid: user.uid,
+              email: user.email,
+              displayName: user.displayName,
+              emailVerified: user.emailVerified
+            }, null, 2)}
           </pre>
         </div>
       </div>
@@ -32,32 +37,15 @@ export default function AuthTest() {
       <p className="mb-4">Not signed in</p>
       
       <div className="space-y-4">
-        <Button onClick={() => signIn("google")}>
-          Test Direct Google Sign In
+        <Button onClick={() => window.location.href = '/login'}>
+          Go to Login Page
         </Button>
         
         <div className="mt-8">
           <h2 className="text-xl mb-2">Debug Info:</h2>
-          <p>Status: {status}</p>
-          <p>NextAuth URL: {process.env.NEXT_PUBLIC_NEXTAUTH_URL || "Not set"}</p>
-        </div>
-        
-        <div className="mt-4">
-          <Button 
-            onClick={async () => {
-              try {
-                const response = await fetch('/api/auth/providers')
-                const providers = await response.json()
-                console.log('Providers:', providers)
-                alert('Check console for providers')
-              } catch (error) {
-                console.error('Error fetching providers:', error)
-                alert('Error fetching providers - check console')
-              }
-            }}
-          >
-            Test API Endpoints
-          </Button>
+          <p>Loading: {isLoading ? 'true' : 'false'}</p>
+          <p>User: {user ? 'Authenticated' : 'Not authenticated'}</p>
+          <p>Firebase Project: {process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "Not set"}</p>
         </div>
       </div>
     </div>
